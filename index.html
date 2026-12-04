@@ -26,7 +26,10 @@
 <meta property="og:site_name" content="리듬하츠 댄스학원">
 <meta property="og:title" content="리듬하츠 댄스학원 | 인천 실용댄스 전문 · 부평 · 검단">
 <meta property="og:description" content="인천 댄스학원의 패러다임, 리듬하츠. 실력으로 증명하는 댄스를 가르칩니다. 키즈부터 입시까지, 부평점 · 검단점.">
-<meta property="og:image" content="https://rhythmheartz.com/assets/10dc89c56c7fae7bee373231b5efde02.webp">
+<meta property="og:image" content="https://rhythmheartz.com/assets/og/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120A1C">
   <link rel="canonical" href="https://rhythmheartz.com/">
   <link rel="preload" as="image" href="assets/10dc89c56c7fae7bee373231b5efde02.webp" fetchpriority="high">
@@ -941,6 +944,19 @@ DCLite.mount(Component, {"accent":"#C888B8"});
 #rhz-pop .foot{display:flex;justify-content:space-between;padding:8px 18px 14px}
 #rhz-pop .foot button{background:none;border:0;color:#A99DB6;font-size:13px;cursor:pointer;padding:6px 0;font-family:inherit}
 #rhz-pop .foot button:hover{color:#F4EEF6}
+@media (max-width:720px){
+#rhz-pop{inset:auto 0 0 0;padding:0 12px calc(12px + env(safe-area-inset-bottom));background:none;align-items:flex-end;pointer-events:none}
+#rhz-pop .box{pointer-events:auto;max-width:none;max-height:none;overflow:visible;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:14px 14px 6px 16px}
+#rhz-pop .box>a:first-of-type{display:none}
+#rhz-pop .info{padding:0;min-width:0}
+#rhz-pop .tag{font-size:12px}
+#rhz-pop .tt{font-size:16px;margin:2px 0 2px}
+#rhz-pop .meta{font-size:12.5px;line-height:1.5}
+#rhz-pop .meta br,#rhz-pop .meta br~*{display:none}
+#rhz-pop .go{margin:0;padding:11px 16px;font-size:14px;white-space:nowrap}
+#rhz-pop .foot{grid-column:1/-1;padding:6px 0 4px}
+#rhz-pop .x{display:none}
+}
 </style>
 <div id="rhz-pop" role="dialog" aria-modal="true" aria-label="2027학년도 예고 실용무용과 3개교 합격 안내">
   <div class="box">
@@ -949,7 +965,7 @@ DCLite.mount(Component, {"accent":"#C888B8"});
     <div class="info">
       <div class="tag">2027 ADMISSION</div>
       <div class="tt">예고 실용무용과 3개교 합격</div>
-      <div class="meta"><b>인천대중예고 · 서울공연예고 · 한림예고</b><br>2027학년도 리듬하츠 입시반 합격 소식</div>
+      <div class="meta"><b>인천대중예고 · 서울공연예고 · 한림예고</b><br><span>2027학년도 리듬하츠 입시반 합격 소식</span></div>
     </div>
     <a class="go" href="admission.html#y2027">합격 기록 보기</a>
     <div class="foot"><button type="button" data-today>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
@@ -969,6 +985,7 @@ DCLite.mount(Component, {"accent":"#C888B8"});
   pop.querySelector('[data-today]').addEventListener('click', function(){ try { localStorage.setItem(KEY, today); } catch(e){} close(); });
   pop.addEventListener('click', function(e){ if (e.target === pop) close(); });
   document.addEventListener('keydown', esc);
+  if (window.matchMedia && matchMedia('(max-width:720px)').matches) pop.setAttribute('aria-modal','false');
   setTimeout(function(){ pop.classList.add('on'); playHero(); }, 600);
 })();
 </script>
