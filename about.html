@@ -499,7 +499,7 @@ a{color:#F4EEF6;text-decoration:none}a:hover{color:#E0B8D0}
           <div style="font-size: 18px; font-weight: 900; line-height: 1.45">{{a.title}}</div>
           <div style="font-size: 14px; color: #D8CCE0; line-height: 1.6">{{a.event}}</div>
           <div style="margin-top: 4px; font-family: Anton, sans-serif; font-size: 20px; letter-spacing: 0.04em; color: #E0B8D0">{{a.year}}</div>
-          <sc-if value="{{a.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{a.link}}" target="_blank" rel="noopener" aria-label="{{a.title}} 블로그 글 보기" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #FF9ECF; color: #FF9ECF; font-size: 13px; font-weight: 700; text-decoration: none">수상 현장 보기 →</a></sc-if>
+          <sc-if value="{{a.hasLink}}" hint-placeholder-val="{{ false }}"><a sc-href="{{a.link}}" target="_blank" rel="noopener" aria-label="{{a.title}} 블로그 글 보기" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #FF9ECF; color: #FF9ECF; font-size: 13px; font-weight: 700; text-decoration: none">수상 현장 보기 →</a></sc-if>
         </div>
       </sc-for>
     </div>
@@ -584,7 +584,7 @@ a{color:#F4EEF6;text-decoration:none}a:hover{color:#E0B8D0}
   </footer>
 </div>
 </template>
-<script src="dc-lite.js"></script>
+<script src="dc-lite.js?v=2"></script>
 <script>
 class Component extends DCLogic {
   renderVals() {

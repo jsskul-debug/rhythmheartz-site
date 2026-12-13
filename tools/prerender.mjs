@@ -14,7 +14,7 @@ for (const file of files) {
   const src = fs.readFileSync(file, 'utf8');
   const lite = fs.readFileSync(path.join(path.dirname(file), 'dc-lite.js'), 'utf8');
   // 외부 스크립트(분석 코드 등)는 불러오지 않고, dc-lite.js만 인라인으로 넣어 실행한다.
-  const html = src.replace('<script src="dc-lite.js"></script>', '<script>' + lite + '</script>');
+  const html = src.replace(/<script src="dc-lite\.js(\?v=\d+)?"><\/script>/, () => '<script>' + lite + '</script>');
   const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://rhythmheartz.com/' + path.basename(file), pretendToBeVisual: true });
   const root = dom.window.document.getElementById('dc-root');
   if (!root || !dom.window.document.getElementById('dc-tpl')) { console.log(file, '- 건너뜀 (dc-root/dc-tpl 없음)'); continue; }

@@ -66,6 +66,8 @@
         if (typeof h === 'function') el.addEventListener(n.slice(2).toLowerCase(), h);
         continue;
       }
+      // sc-href / sc-src: 검색 로봇이 원본의 {{ }} 주소를 실제 링크로 오해하지 않도록 한 표기
+      if (n === 'sc-href' || n === 'sc-src') n = n.slice(3);
       el.setAttribute(n, interp(scope, at.value));
     }
     var src = tag === 'template' ? node.content : node;

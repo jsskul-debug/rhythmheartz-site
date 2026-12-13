@@ -455,7 +455,7 @@ a{color:#F4EEF6;text-decoration:none}a:hover{color:#E0B8D0}
       <sc-for list="{{shown}}" as="t" hint-placeholder-count="33">
         <div>
           <sc-if value="{{t.hasImg}}" hint-placeholder-val="{{ false }}">
-            <img loading="lazy" decoding="async" src="{{t.img}}" alt="{{t.name}} 강사" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px">
+            <img loading="lazy" decoding="async" sc-src="{{t.img}}" alt="{{t.name}} 강사" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px">
           </sc-if>
           <sc-if value="{{t.noImg}}" hint-placeholder-val="{{ true }}">
             <div style="aspect-ratio: 4 / 5; border-radius: 6px; background: #1F1430; display: flex; align-items: center; justify-content: center; color: #6E5F80; font-size: 11px; letter-spacing: 0.16em; font-weight: 700">[ 사진 ]</div>
@@ -500,7 +500,7 @@ a{color:#F4EEF6;text-decoration:none}a:hover{color:#E0B8D0}
   </footer>
 </div>
 </template>
-<script src="dc-lite.js"></script>
+<script src="dc-lite.js?v=2"></script>
 <script>
 class Component extends DCLogic {
   renderVals() {
