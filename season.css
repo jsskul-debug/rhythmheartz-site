@@ -1,0 +1,46 @@
+/* RHYTHMHEARTZ 시즌 테마 (크리스마스 · 연말연시)
+   - season.js 가 기간 안에서만 <html>에 rhz-season 표식을 붙입니다. 기간이 지나면 아무것도 적용되지 않습니다.
+   - 끄려면: season.js 맨 위 기간(XMAS_END · SEASON_END)을 지난 날짜로 바꾸거나, 각 페이지 <head>의 season 두 줄을 지우면 됩니다.
+   - 색: 브랜드 보라·핑크 + 눈(흰색) + 따뜻한 금색(#F2D9A0) */
+
+/* 1. 맨 위 인사 띠 */
+#rhz-season-bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;min-height:36px;padding:6px 16px;box-sizing:border-box;overflow:hidden;background:linear-gradient(90deg,#3A1668 0%,#74318E 30%,#C270AA 52%,#74318E 74%,#3A1668 100%);background-size:200% 100%;animation:rhzSeasonSlide 14s linear infinite;color:#FFF8EC;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center;word-break:keep-all}
+#rhz-season-bar b{font-family:Anton,'Noto Sans KR',sans-serif;font-weight:400;font-size:15px;letter-spacing:.14em;color:#F2D9A0;text-shadow:0 0 14px rgba(242,217,160,.55);white-space:nowrap}
+#rhz-season-bar svg{flex:0 0 auto;width:15px;height:15px;color:#fff;opacity:.9;animation:rhzSeasonTwinkle 2.6s ease-in-out infinite}
+#rhz-season-bar svg:last-child{animation-delay:1.3s}
+#rhz-season-bar span{opacity:.95}
+@keyframes rhzSeasonSlide{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes rhzSeasonTwinkle{0%,100%{opacity:.35;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(30deg)}}
+
+/* 2. 상단 메뉴 아래 전구 줄 (두 겹이 번갈아 반짝임) */
+html.rhz-season header:not(.hero)::before,html.rhz-season header:not(.hero)::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background-repeat:repeat-x;background-size:168px 18px}
+html.rhz-season header:not(.hero)::before{background-image:radial-gradient(circle at 21px 8px,#F2D9A0 0 3.2px,rgba(242,217,160,.35) 4.5px,transparent 9px),radial-gradient(circle at 105px 8px,#E79BC6 0 3.2px,rgba(231,155,198,.35) 4.5px,transparent 9px);animation:rhzSeasonBulbA 2.4s ease-in-out infinite}
+html.rhz-season header:not(.hero)::after{background-image:radial-gradient(circle at 63px 10px,#FFFFFF 0 3px,rgba(255,255,255,.3) 4.5px,transparent 9px),radial-gradient(circle at 147px 10px,#B58CF0 0 3.2px,rgba(181,140,240,.38) 4.5px,transparent 9px);animation:rhzSeasonBulbB 2.4s ease-in-out infinite}
+html.rhz-season header:not(.hero){border-bottom-color:#5A3A78!important}
+@keyframes rhzSeasonBulbA{0%,100%{opacity:1}50%{opacity:.32}}
+@keyframes rhzSeasonBulbB{0%,100%{opacity:.32}50%{opacity:1}}
+
+/* 3. 메인 첫 화면: 영문 문구에 금빛, 위쪽에 은은한 조명 */
+html.rhz-season #top p[lang="en"]{background:linear-gradient(90deg,#FFF3D6 0%,#F2D9A0 28%,#E79BC6 62%,#9A5CE0 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.rhz-season #top::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 260px at 82% 8%,rgba(242,217,160,.20),transparent 70%),radial-gradient(360px 240px at 12% 0%,rgba(231,155,198,.16),transparent 70%),radial-gradient(300px 200px at 52% -4%,rgba(255,255,255,.10),transparent 70%);mix-blend-mode:screen}
+
+/* 4. 상담 버튼: 금빛 테두리 광 */
+html.rhz-season header a[href*="talk.naver.com"]{box-shadow:0 0 0 1px rgba(242,217,160,.55),0 0 18px rgba(242,217,160,.28)}
+
+/* 5. 눈 */
+#rhz-season-snow{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+
+@media (max-width:720px){
+  #rhz-season-bar{font-size:11.5px;gap:8px;min-height:32px;padding:5px 10px}
+  #rhz-season-bar b{font-size:13px;letter-spacing:.1em}
+  #rhz-season-bar svg{width:12px;height:12px}
+  html.rhz-season header:not(.hero)::before,html.rhz-season header:not(.hero)::after{background-size:126px 16px;height:16px}
+  html.rhz-season header:not(.hero)::before{background-image:radial-gradient(circle at 16px 7px,#F2D9A0 0 2.6px,rgba(242,217,160,.35) 3.8px,transparent 8px),radial-gradient(circle at 79px 7px,#E79BC6 0 2.6px,rgba(231,155,198,.35) 3.8px,transparent 8px)}
+  html.rhz-season header:not(.hero)::after{background-image:radial-gradient(circle at 47px 9px,#FFFFFF 0 2.5px,rgba(255,255,255,.3) 3.8px,transparent 8px),radial-gradient(circle at 110px 9px,#B58CF0 0 2.6px,rgba(181,140,240,.38) 3.8px,transparent 8px)}
+}
+@media (max-width:380px){#rhz-season-bar span{display:none}}
+@media (prefers-reduced-motion:reduce){
+  #rhz-season-bar,#rhz-season-bar svg,html.rhz-season header:not(.hero)::before,html.rhz-season header:not(.hero)::after{animation:none}
+}
+#rhz-season-bar span{white-space:nowrap}
+@media (max-width:520px){html[lang="en"] #rhz-season-bar span{display:none}}
