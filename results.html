@@ -14,8 +14,12 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    var m = h.indexOf('talk.naver.com') > -1 ? 'naver_talk' : h.indexOf('tel:') === 0 ? 'phone' : h.indexOf('naver.me') > -1 ? 'naver_booking' : '';
-    if (m) gtag('event', 'consult_click', { method: m, page_path: location.pathname });
+    var k = (h.match(/naver\.me\/(\w+)/) || [])[1] || '';
+    var book = { xUZiS0A6: 'bupyeong', '59lQaSOr': 'geomdan' }, map = { FNt4mxPj: 'bupyeong', FQuOaATx: 'geomdan' }, tel = { 'tel:01025933051': 'bupyeong', 'tel:01026824281': 'geomdan' };
+    var place = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'body';
+    if (map[k]) { gtag('event', 'map_click', { branch: map[k], placement: place, page_path: location.pathname }); return; }
+    var m = h.indexOf('talk.naver.com') > -1 ? 'naver_talk' : h.indexOf('tel:') === 0 ? 'phone' : k ? 'naver_booking' : '';
+    if (m) gtag('event', 'consult_click', { method: m, branch: book[k] || tel[h] || 'all', placement: place, page_path: location.pathname });
   });
 </script>
 <title>합격 현황 | 인천 부평 · 검단 리듬하츠 댄스학원</title>
