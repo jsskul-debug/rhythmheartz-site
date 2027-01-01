@@ -101,3 +101,13 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 .rhz-week-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:16px}
 @media (max-width:900px){.rhz-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.rhz-week-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 상단 체험 예약 버튼 (2027-01-01): 누르면 지점별 네이버 예약이 펼쳐짐 */
+.rhz-book summary::-webkit-details-marker{display:none}
+.rhz-book summary::marker{content:""}
+.rhz-book[open] summary{background:#E0B8D0!important;border-color:#E0B8D0!important}
+.rhz-book a:hover{background:#2E2140}
+@media (hover:hover){.rhz-book summary{transition:filter .2s ease}.rhz-book summary:hover{filter:brightness(.92)}}
+@media (max-width:720px){
+  .rhz-book summary{min-height:38px!important;padding:0 13px!important;font-size:13px!important}
+}
